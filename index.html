@@ -134,6 +134,8 @@ body{font-family:'Shippori Mincho',serif;color:var(--text);background:var(--crea
   animation:heroZoom 20s ease-in-out infinite alternate;
   transform-origin:center center;
 }
+.hero-slide{opacity:0;transition:opacity 1.6s ease;}
+.hero-slide.is-active{opacity:1;}
 @keyframes heroZoom{
   from{transform:scale(1.0);}
   to{transform:scale(1.04);}
@@ -176,6 +178,32 @@ body{font-family:'Shippori Mincho',serif;color:var(--text);background:var(--crea
 .info-text{font-size:14.5px;}
 .info-sub{display:block;font-size:13px;color:var(--text-mid);margin-top:2px;}
 .info-sub strong{color:var(--orange);font-weight:600;}
+/* ── お知らせ：流れるカード ── */
+.news-carousel{display:flex;overflow-x:auto;scrollbar-width:none;margin:14px -8px 0;padding:6px 8px 10px;-webkit-overflow-scrolling:touch;}
+.news-carousel::-webkit-scrollbar{display:none;}
+.news-track{display:flex;gap:16px;padding-right:16px;flex-shrink:0;}
+.news-card{width:200px;flex-shrink:0;background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;color:var(--brown);box-shadow:0 3px 14px rgba(96,49,27,0.08);display:flex;flex-direction:column;transition:transform 0.2s;}
+.news-card:hover,.news-card:focus-visible{transform:translateY(-3px);}
+.news-card:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+.news-card img{width:100%;height:140px;object-fit:cover;display:block;}
+.news-card-date{font-family:'DM Mono',monospace;font-size:11.5px;color:var(--brown-light);padding:10px 12px 0;}
+.news-card-title{font-size:13.5px;line-height:1.6;padding:2px 12px 12px;}
+@media (max-width:600px){.news-card{width:168px;}.news-card img{height:118px;}}
+/* ── ショップ ── */
+#shop{background:#fff;}
+.shop-lead{color:var(--text);font-size:15px;line-height:1.9;margin:16px 0 32px;max-width:760px;}
+.shop-lead strong{color:var(--brown);}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+.shop-card{background:var(--cream);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
+.shop-card>img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+.shop-noimg{aspect-ratio:4/3;background:var(--orange-pale);display:flex;align-items:center;justify-content:center;}
+.shop-noimg img{width:96px;height:96px;opacity:0.9;}
+.shop-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex-grow:1;}
+.shop-body h3{font-family:'Shippori Mincho',serif;font-size:17px;color:var(--brown);line-height:1.5;}
+.shop-body p{font-size:13.5px;line-height:1.8;color:var(--text-mid);flex-grow:1;}
+.shop-badge{align-self:flex-start;font-size:12px;color:var(--brown);background:var(--orange-pale);border:1px solid var(--orange-light);border-radius:20px;padding:4px 12px;}
+.shop-cta{text-align:center;margin-top:36px;}
+@media (max-width:860px){.shop-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;}}
 /* ── ご予約セクション ── */
 #reservation{background:var(--orange-pale);}
 #access{background:#fff;}
@@ -340,6 +368,7 @@ footer{background:var(--orange);padding:32px 48px 24px;}
     <li><a href="#about">サロン紹介</a></li>
     <li><a href="#profile">プロフィール</a></li>
     <li><a href="#services">サービス</a></li>
+    <li><a href="#shop">ショップ</a></li>
     <li><a href="#reservation">ご予約</a></li>
     <li><a href="#access">アクセス</a></li>
     <li><a href="#contact">お問い合わせ</a></li>
@@ -349,9 +378,12 @@ footer{background:var(--orange);padding:32px 48px 24px;}
 
 <!-- ヒーロー：画像を切らずに全体表示 -->
 <section id="hero">
-  <img class="hero-img"
+  <img class="hero-img hero-slide is-active"
        src="/images/home.jpg"
        alt="薬膳サロンLongan - 愛知県の薬膳・中医学サロン。山の霊峰を背景に「薬膳サロン Longan medicinal meal salon」のロゴ">
+  <!-- ヒーローの切り替え画像：ここに img を足す・差し替えるだけで切り替わる（巡りの画像は布施先生の確認後） -->
+  <img class="hero-img hero-slide" src="/images/hero_tea.jpg" alt="台湾高山茶の茶葉の袋が並ぶ様子">
+  <img class="hero-img hero-slide" src="/images/hero_tea2.jpg" alt="薬膳茶と茶菓子">
   <div class="hero-scroll">
     <div class="hero-scroll-line"></div>
     <span>SCROLL</span>
@@ -370,14 +402,87 @@ footer{background:var(--orange);padding:32px 48px 24px;}
 <!-- お知らせ -->
 <section id="information">
   <div class="container info-inner">
+    <p class="sec-label">Information</p>
+    <div class="news-carousel" id="newsCarousel" aria-label="お知らせ（自動で横に流れます。マウスを乗せるか触れると止まります）">
+      <div class="news-track">
+        <a class="news-card" href="/news/eigyobi.html">
+          <img src="/images/news_2.jpg" alt="ガラスのポットに淹れた薬膳茶" loading="lazy">
+          <span class="news-card-date">2026.12</span>
+          <span class="news-card-title">今月の営業日 12/20（日）</span>
+        </a>
+        <a class="news-card" href="/news/taiwan-tea.html">
+          <img src="/images/news_3.jpg" alt="茶半解農場の烏龍茶の茶葉と、淹れたお茶の色の違い" loading="lazy">
+          <span class="news-card-date">2026.12</span>
+          <span class="news-card-title">台湾高山茶の取り扱いを始めました</span>
+        </a>
+        <a class="news-card" href="/news/tasting.html">
+          <img src="/images/news_tasting.jpg" alt="台湾高山茶と茶菓子" loading="lazy">
+          <span class="news-card-date">2026.11.08</span>
+          <span class="news-card-title">台湾高山茶の試飲会を開催しました</span>
+        </a>
+        <a class="news-card" href="/news/grand-open.html">
+          <img src="/images/news_4.jpg" alt="木の温もりのあるサロンの室内" loading="lazy">
+          <span class="news-card-date">2026.10.18</span>
+          <span class="news-card-title">薬膳サロンLongan、グランドオープン</span>
+        </a>
+        <a class="news-card" href="/news/omoi.html">
+          <img src="/images/news_omoi.jpg" alt="ポットからお茶を注ぐ様子" loading="lazy">
+          <span class="news-card-date">STORY</span>
+          <span class="news-card-title">Longanに込めた想い</span>
+        </a>
+        <a class="news-card" href="/news/ryuganniku.html">
+          <img src="/images/news_ryuganniku.jpg" alt="器に盛った乾燥龍眼肉" loading="lazy">
+          <span class="news-card-date">FOOD</span>
+          <span class="news-card-title">龍眼肉（竜眼肉）について</span>
+        </a>
+      </div>
+      <div class="news-track" aria-hidden="true">
+        <a class="news-card" href="/news/eigyobi.html" tabindex="-1">
+          <img src="/images/news_2.jpg" alt="" loading="lazy">
+          <span class="news-card-date">2026.12</span>
+          <span class="news-card-title">今月の営業日 12/20（日）</span>
+        </a>
+        <a class="news-card" href="/news/taiwan-tea.html" tabindex="-1">
+          <img src="/images/news_3.jpg" alt="" loading="lazy">
+          <span class="news-card-date">2026.12</span>
+          <span class="news-card-title">台湾高山茶の取り扱いを始めました</span>
+        </a>
+        <a class="news-card" href="/news/tasting.html" tabindex="-1">
+          <img src="/images/news_tasting.jpg" alt="" loading="lazy">
+          <span class="news-card-date">2026.11.08</span>
+          <span class="news-card-title">台湾高山茶の試飲会を開催しました</span>
+        </a>
+        <a class="news-card" href="/news/grand-open.html" tabindex="-1">
+          <img src="/images/news_4.jpg" alt="" loading="lazy">
+          <span class="news-card-date">2026.10.18</span>
+          <span class="news-card-title">薬膳サロンLongan、グランドオープン</span>
+        </a>
+        <a class="news-card" href="/news/omoi.html" tabindex="-1">
+          <img src="/images/news_omoi.jpg" alt="" loading="lazy">
+          <span class="news-card-date">STORY</span>
+          <span class="news-card-title">Longanに込めた想い</span>
+        </a>
+        <a class="news-card" href="/news/ryuganniku.html" tabindex="-1">
+          <img src="/images/news_ryuganniku.jpg" alt="" loading="lazy">
+          <span class="news-card-date">FOOD</span>
+          <span class="news-card-title">龍眼肉（竜眼肉）について</span>
+        </a>
+      </div>
+    </div>
     <div class="info-news">
-      <p class="sec-label">Information</p>
-      <ul class="info-list" style="margin-top:12px;">
+      <ul class="info-list" style="margin-top:20px;">
         <li>
           <span class="info-date">2026.12</span>
           <span class="info-text">
             12月の営業日のお知らせ
             <span class="info-sub">→ 12/20（日）（<a href="#services" style="color:var(--orange);text-decoration:underline;">梅コース</a>・要予約）。</span>
+          </span>
+        </li>
+        <li>
+          <span class="info-date">2026.12</span>
+          <span class="info-text">
+            台湾高山茶「茶半解農場」の取り扱いを始めました
+            <span class="info-sub">→ サロンの季節のお茶に使っているほか、茶葉をサロンで販売しています（<a href="/news/taiwan-tea.html" style="color:var(--orange);text-decoration:underline;">詳しくはこちら</a>）。</span>
           </span>
         </li>
         <li>
@@ -416,7 +521,7 @@ footer{background:var(--orange);padding:32px 48px 24px;}
           </span>
         </li>
       </ul>
-      <div style="position:relative;max-width:480px;margin:20px 0 0;border-radius:8px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,0.09);">
+      <div id="tasting" style="position:relative;max-width:480px;margin:20px 0 0;border-radius:8px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,0.09);">
         <img src="/images/tasting_banner_1108.png" alt="11月8日（日）台湾高山茶「茶半解農場」試飲会（終了しました）" style="width:100%;display:block;opacity:0.55;">
         <span style="position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.92);color:var(--brown);font-size:14px;font-weight:600;letter-spacing:0.15em;padding:6px 14px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">終了しました</span>
       </div>
@@ -550,6 +655,46 @@ footer{background:var(--orange);padding:32px 48px 24px;}
       <p class="menu-note">梅→竹→松のフルコースをご受講の場合、合計 ¥102,300（税込）。ご自身のペースで段階的にお申し込みいただけます。</p>
     </div>
     <p class="fade-in" style="margin-top:28px;font-size:12px;color:var(--text-mid);line-height:1.9;">※竹・松コースの回ごとの詳細カリキュラムは順次公開いたします。内容は今後のご意見をもとにアップデートする場合がございます。あらかじめご了承ください。</p>
+  </div>
+</section>
+
+<!-- ショップ -->
+<section id="shop">
+  <div class="container">
+    <div class="fade-in">
+      <p class="sec-label">Shop</p>
+      <h2 class="sec-title">ショップ</h2>
+      <p class="shop-lead">サロンで使っている台湾の高山茶「茶半解農場」の茶葉は、サロンで販売しています。<br>季節と体質に合わせた薬膳茶セットなど、ご自宅でもお楽しみいただける商品とオンラインショップは<strong>準備中</strong>です。準備ができしだい、公式LINEでお知らせします。</p>
+      <div class="shop-grid">
+        <article class="shop-card">
+          <img src="/images/shop_oolong.jpg" alt="茶半解農場の烏龍茶の茶葉の袋と、淹れたお茶の色の違い" loading="lazy">
+          <div class="shop-body">
+            <h3>台湾高山烏龍茶「茶半解農場」</h3>
+            <p>台湾・南投県の奇萊山、標高約1,600mの有機茶園の烏龍茶。同じ茶葉から、摘む時期・発酵・焙煎で異なる味わいが生まれます。</p>
+            <span class="shop-badge">サロンで販売中（オンラインは準備中）</span>
+          </div>
+        </article>
+        <article class="shop-card">
+          <img src="/images/shop_teaset.jpg" alt="トレーに並んだ和漢素材" loading="lazy">
+          <div class="shop-body">
+            <h3>体質×季節の薬膳茶セット</h3>
+            <p>季節のベース茶（茶半解農場の烏龍茶など）に、体質に合わせた和漢素材を組み合わせたセットです。</p>
+            <span class="shop-badge">準備中（準備ができしだいお知らせします）</span>
+          </div>
+        </article>
+        <article class="shop-card">
+          <img src="/images/shop_longan.jpg" alt="器に盛った乾燥龍眼肉" loading="lazy">
+          <div class="shop-body">
+            <h3>乾燥龍眼肉（竜眼肉）</h3>
+            <p>店名「Longan」の由来でもある龍眼の果肉を乾燥させたもの。お茶やお料理に使えます。</p>
+            <span class="shop-badge">発売時期は決まりしだいお知らせします</span>
+          </div>
+        </article>
+      </div>
+      <div class="shop-cta">
+        <a href="https://lin.ee/XOb8heP" target="_blank" rel="noopener" class="hero-btn">公式LINEで発売のお知らせを受け取る</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -688,6 +833,42 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+<script>
+/* お知らせのカードを横に自動で流す。触れる・マウスを乗せる・フォーカスで停止。視差効果を減らす設定では動かさない */
+(function(){
+  var el=document.getElementById('newsCarousel'); if(!el) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var paused=false, resumeTimer=null, speed=0.35, pos=el.scrollLeft;
+  function pause(){paused=true; clearTimeout(resumeTimer);}
+  function resumeLater(ms){clearTimeout(resumeTimer); resumeTimer=setTimeout(function(){pos=el.scrollLeft; paused=false;},ms);}
+  el.addEventListener('mouseenter',pause);
+  el.addEventListener('mouseleave',function(){resumeLater(300);});
+  el.addEventListener('touchstart',pause,{passive:true});
+  el.addEventListener('touchend',function(){resumeLater(3000);},{passive:true});
+  el.addEventListener('focusin',pause);
+  el.addEventListener('focusout',function(){resumeLater(300);});
+  function step(){
+    if(!paused){
+      var half=el.scrollWidth/2;
+      pos+=speed; if(pos>=half) pos-=half;
+      el.scrollLeft=pos;
+    } else {
+      var h=el.scrollWidth/2; if(el.scrollLeft>=h) el.scrollLeft-=h;
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+<script>
+/* ヒーロー画像を7秒ごとにゆっくり切り替える。視差効果を減らす設定では切り替えない */
+(function(){
+  var s=document.querySelectorAll('#hero .hero-slide'); if(s.length<2) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i=0;
+  setInterval(function(){ s[i].classList.remove('is-active'); i=(i+1)%s.length; s[i].classList.add('is-active'); },7000);
+})();
 </script>
 </body>
 </html>
