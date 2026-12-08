@@ -330,6 +330,12 @@ footer{background:var(--orange);padding:32px 48px 24px;}
   .about-grid,.profile-grid{grid-template-columns:1fr;gap:32px;}
   .svc-cards{grid-template-columns:1fr;}
   .hero-bottom-bar{flex-direction:column;gap:16px;padding:20px;}
+  /* スマホ：縦長の画面で画像が切れないよう、画像は4:3の枠に収め、下の帯は画像の下に置く */
+  #hero{height:auto;padding-top:calc(64px + 75vw);background:var(--cream);}
+  .hero-img{inset:auto;top:64px;left:0;height:75vw;object-position:center center;animation:none;}
+  .hero-img.hero-pos-low{object-position:center 85%;}
+  .hero-bottom-bar{position:relative;}
+  .hero-scroll{display:none;}
   footer{padding:28px 24px 20px;}
   .footer-top{flex-direction:column;gap:16px;text-align:center;}
   .footer-sitemap{justify-content:center;}
@@ -382,7 +388,7 @@ footer{background:var(--orange);padding:32px 48px 24px;}
        src="/images/home.jpg"
        alt="薬膳サロンLongan - 愛知県の薬膳・中医学サロン。山の霊峰を背景に「薬膳サロン Longan medicinal meal salon」のロゴ">
   <!-- ヒーローの切り替え画像：ここに img を足す・差し替えるだけで切り替わる（巡りの画像は布施先生の確認後） -->
-  <img class="hero-img hero-slide" src="/images/hero_tea.jpg" alt="台湾高山茶の茶葉の袋が並ぶ様子">
+  <img class="hero-img hero-slide hero-pos-low" src="/images/hero_tea.jpg" alt="台湾高山茶の茶葉の袋が並ぶ様子">
   <img class="hero-img hero-slide" src="/images/hero_tea2.jpg" alt="薬膳茶と茶菓子">
   <div class="hero-scroll">
     <div class="hero-scroll-line"></div>
