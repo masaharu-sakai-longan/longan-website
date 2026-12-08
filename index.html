@@ -179,10 +179,10 @@ body{font-family:'Shippori Mincho',serif;color:var(--text);background:var(--crea
 .info-sub{display:block;font-size:13px;color:var(--text-mid);margin-top:2px;}
 .info-sub strong{color:var(--orange);font-weight:600;}
 /* ── お知らせ：流れるカード ── */
-.news-carousel{display:flex;overflow-x:auto;scrollbar-width:none;margin:14px -8px 0;padding:6px 8px 10px;-webkit-overflow-scrolling:touch;}
+.news-carousel{display:flex;overflow-x:auto;scrollbar-width:none;margin:14px -8px 0;padding:6px 8px 10px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
 .news-carousel::-webkit-scrollbar{display:none;}
 .news-track{display:flex;gap:16px;padding-right:16px;flex-shrink:0;}
-.news-card{width:200px;flex-shrink:0;background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;color:var(--brown);box-shadow:0 3px 14px rgba(96,49,27,0.08);display:flex;flex-direction:column;transition:transform 0.2s;}
+.news-card{width:200px;flex-shrink:0;-webkit-transform:translateZ(0);transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;color:var(--brown);box-shadow:0 3px 14px rgba(96,49,27,0.08);display:flex;flex-direction:column;transition:transform 0.2s;}
 .news-card:hover,.news-card:focus-visible{transform:translateY(-3px);}
 .news-card:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
 .news-card img{width:100%;height:140px;object-fit:cover;display:block;}
@@ -412,64 +412,64 @@ footer{background:var(--orange);padding:32px 48px 24px;}
     <div class="news-carousel" id="newsCarousel" aria-label="お知らせ（自動で横に流れます。マウスを乗せるか触れると止まります）">
       <div class="news-track">
         <a class="news-card" href="/news/eigyobi.html">
-          <img src="/images/news_2.jpg" alt="ガラスのポットに淹れた薬膳茶" loading="lazy">
+          <img src="/images/news_2.jpg" alt="ガラスのポットに淹れた薬膳茶" decoding="async">
           <span class="news-card-date">2026.12</span>
           <span class="news-card-title">今月の営業日 12/20（日）</span>
         </a>
         <a class="news-card" href="/news/taiwan-tea.html">
-          <img src="/images/news_3.jpg" alt="茶半解農場の烏龍茶の茶葉と、淹れたお茶の色の違い" loading="lazy">
+          <img src="/images/news_3.jpg" alt="茶半解農場の烏龍茶の茶葉と、淹れたお茶の色の違い" decoding="async">
           <span class="news-card-date">2026.12</span>
           <span class="news-card-title">台湾高山茶の取り扱いを始めました</span>
         </a>
         <a class="news-card" href="/news/tasting.html">
-          <img src="/images/news_tasting.jpg" alt="台湾高山茶と茶菓子" loading="lazy">
+          <img src="/images/news_tasting.jpg" alt="台湾高山茶と茶菓子" decoding="async">
           <span class="news-card-date">2026.11.08</span>
           <span class="news-card-title">台湾高山茶の試飲会を開催しました</span>
         </a>
         <a class="news-card" href="/news/grand-open.html">
-          <img src="/images/news_4.jpg" alt="木の温もりのあるサロンの室内" loading="lazy">
+          <img src="/images/news_4.jpg" alt="木の温もりのあるサロンの室内" decoding="async">
           <span class="news-card-date">2026.10.18</span>
           <span class="news-card-title">薬膳サロンLongan、グランドオープン</span>
         </a>
         <a class="news-card" href="/news/omoi.html">
-          <img src="/images/news_omoi.jpg" alt="ポットからお茶を注ぐ様子" loading="lazy">
+          <img src="/images/news_omoi.jpg" alt="ポットからお茶を注ぐ様子" decoding="async">
           <span class="news-card-date">STORY</span>
           <span class="news-card-title">Longanに込めた想い</span>
         </a>
         <a class="news-card" href="/news/ryuganniku.html">
-          <img src="/images/news_ryuganniku.jpg" alt="器に盛った乾燥龍眼肉" loading="lazy">
+          <img src="/images/news_ryuganniku.jpg" alt="器に盛った乾燥龍眼肉" decoding="async">
           <span class="news-card-date">FOOD</span>
           <span class="news-card-title">龍眼肉（竜眼肉）について</span>
         </a>
       </div>
       <div class="news-track" aria-hidden="true">
         <a class="news-card" href="/news/eigyobi.html" tabindex="-1">
-          <img src="/images/news_2.jpg" alt="" loading="lazy">
+          <img src="/images/news_2.jpg" alt="" decoding="async">
           <span class="news-card-date">2026.12</span>
           <span class="news-card-title">今月の営業日 12/20（日）</span>
         </a>
         <a class="news-card" href="/news/taiwan-tea.html" tabindex="-1">
-          <img src="/images/news_3.jpg" alt="" loading="lazy">
+          <img src="/images/news_3.jpg" alt="" decoding="async">
           <span class="news-card-date">2026.12</span>
           <span class="news-card-title">台湾高山茶の取り扱いを始めました</span>
         </a>
         <a class="news-card" href="/news/tasting.html" tabindex="-1">
-          <img src="/images/news_tasting.jpg" alt="" loading="lazy">
+          <img src="/images/news_tasting.jpg" alt="" decoding="async">
           <span class="news-card-date">2026.11.08</span>
           <span class="news-card-title">台湾高山茶の試飲会を開催しました</span>
         </a>
         <a class="news-card" href="/news/grand-open.html" tabindex="-1">
-          <img src="/images/news_4.jpg" alt="" loading="lazy">
+          <img src="/images/news_4.jpg" alt="" decoding="async">
           <span class="news-card-date">2026.10.18</span>
           <span class="news-card-title">薬膳サロンLongan、グランドオープン</span>
         </a>
         <a class="news-card" href="/news/omoi.html" tabindex="-1">
-          <img src="/images/news_omoi.jpg" alt="" loading="lazy">
+          <img src="/images/news_omoi.jpg" alt="" decoding="async">
           <span class="news-card-date">STORY</span>
           <span class="news-card-title">Longanに込めた想い</span>
         </a>
         <a class="news-card" href="/news/ryuganniku.html" tabindex="-1">
-          <img src="/images/news_ryuganniku.jpg" alt="" loading="lazy">
+          <img src="/images/news_ryuganniku.jpg" alt="" decoding="async">
           <span class="news-card-date">FOOD</span>
           <span class="news-card-title">龍眼肉（竜眼肉）について</span>
         </a>
@@ -845,22 +845,27 @@ document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 (function(){
   var el=document.getElementById('newsCarousel'); if(!el) return;
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var paused=false, resumeTimer=null, speed=0.35, pos=el.scrollLeft;
-  function pause(){paused=true; clearTimeout(resumeTimer);}
-  function resumeLater(ms){clearTimeout(resumeTimer); resumeTimer=setTimeout(function(){pos=el.scrollLeft; paused=false;},ms);}
-  el.addEventListener('mouseenter',pause);
-  el.addEventListener('mouseleave',function(){resumeLater(300);});
-  el.addEventListener('touchstart',pause,{passive:true});
-  el.addEventListener('touchend',function(){resumeLater(3000);},{passive:true});
-  el.addEventListener('focusin',pause);
-  el.addEventListener('focusout',function(){resumeLater(300);});
+  /* 指やマウスで動かしている間と、指を離したあとの慣性で流れている間は、スクリプトから位置を一切変えない（iPhoneで画像が消えたり揺れたりするのを防ぐ） */
+  var hover=false, touching=false, focused=false, lastUser=0, speed=0.35, pos=el.scrollLeft, auto=false;
+  function now(){return Date.now();}
+  el.addEventListener('mouseenter',function(){hover=true;});
+  el.addEventListener('mouseleave',function(){hover=false; lastUser=now()-1700;});
+  el.addEventListener('touchstart',function(){touching=true; auto=false; lastUser=now();},{passive:true});
+  el.addEventListener('touchend',function(){touching=false; lastUser=now();},{passive:true});
+  el.addEventListener('touchcancel',function(){touching=false; lastUser=now();},{passive:true});
+  el.addEventListener('focusin',function(){focused=true;});
+  el.addEventListener('focusout',function(){focused=false; lastUser=now()-1700;});
+  el.addEventListener('wheel',function(){lastUser=now(); auto=false;},{passive:true});
+  el.addEventListener('scroll',function(){ if(!auto) lastUser=now(); },{passive:true});
   function step(){
-    if(!paused){
+    var idle=!hover && !touching && !focused && (now()-lastUser>2000);
+    if(idle){
       var half=el.scrollWidth/2;
+      if(!auto){ pos=el.scrollLeft; if(pos>=half) pos-=half; auto=true; }
       pos+=speed; if(pos>=half) pos-=half;
       el.scrollLeft=pos;
     } else {
-      var h=el.scrollWidth/2; if(el.scrollLeft>=h) el.scrollLeft-=h;
+      auto=false;
     }
     requestAnimationFrame(step);
   }
