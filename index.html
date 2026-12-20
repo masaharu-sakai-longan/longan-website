@@ -192,7 +192,7 @@ body{font-family:'Shippori Mincho',serif;color:var(--text);background:var(--crea
 .news-card:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
 .news-card img{width:100%;height:140px;object-fit:cover;display:block;}
 .news-card-date{font-family:'DM Mono',monospace;font-size:11.5px;color:var(--brown-light);padding:10px 12px 0;}
-.news-card-title{font-size:13.5px;line-height:1.6;padding:2px 12px 12px;}
+.news-card-title{font-size:13.5px;line-height:1.6;padding:2px 12px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 @media (max-width:600px){.news-card{width:168px;}.news-card img{height:118px;}}
 /* ── ショップ ── */
 #shop{background:#fff;}
@@ -419,22 +419,22 @@ footer{background:var(--orange);padding:32px 48px 24px;}
         <a class="news-card" href="/news/salon.html">
           <img src="/images/news_salon.jpg" alt="薬膳茶の素材と淹れたお茶が並ぶサロンのテーブル" decoding="async">
           <span class="news-card-date">SALON</span>
-          <span class="news-card-title">薬膳サロン Longan のご紹介</span>
+          <span class="news-card-title">サロンのご紹介</span>
         </a>
         <a class="news-card" href="/news/taiwan-tea.html">
           <img src="/images/news_3.jpg" alt="茶半解農場の烏龍茶の茶葉と、淹れたお茶の色の違い" decoding="async">
           <span class="news-card-date">2026.12</span>
-          <span class="news-card-title">台湾高山茶の取り扱いを始めました</span>
+          <span class="news-card-title">台湾高山茶の取り扱い</span>
         </a>
         <a class="news-card" href="/news/tasting.html">
           <img src="/images/news_tasting.jpg" alt="台湾高山茶と茶菓子" decoding="async">
           <span class="news-card-date">2026.11.08</span>
-          <span class="news-card-title">台湾高山茶の試飲会を開催しました</span>
+          <span class="news-card-title">台湾高山茶の試飲会</span>
         </a>
         <a class="news-card" href="/news/sekki.html">
           <img src="/images/news_sekki.jpg" alt="冬至の夜、温かいお茶とかぼちゃ・ゆず・黒豆" decoding="async">
           <span class="news-card-date">INSTAGRAM</span>
-          <span class="news-card-title">「二十四節気を巡る旅」配信中</span>
+          <span class="news-card-title">二十四節気を巡る旅</span>
         </a>
         <a class="news-card" href="/news/omoi.html">
           <img src="/images/news_omoi.jpg" alt="乾燥させるために並べた龍眼の果肉" decoding="async">
@@ -444,29 +444,29 @@ footer{background:var(--orange);padding:32px 48px 24px;}
         <a class="news-card" href="/news/ryuganniku.html">
           <img src="/images/news_ryuganniku.jpg" alt="器に盛った乾燥龍眼肉" decoding="async">
           <span class="news-card-date">FOOD</span>
-          <span class="news-card-title">龍眼肉（竜眼肉）について</span>
+          <span class="news-card-title">龍眼肉について</span>
         </a>
       </div>
       <div class="news-track" aria-hidden="true">
         <a class="news-card" href="/news/salon.html" tabindex="-1">
           <img src="/images/news_salon.jpg" alt="" decoding="async">
           <span class="news-card-date">SALON</span>
-          <span class="news-card-title">薬膳サロン Longan のご紹介</span>
+          <span class="news-card-title">サロンのご紹介</span>
         </a>
         <a class="news-card" href="/news/taiwan-tea.html" tabindex="-1">
           <img src="/images/news_3.jpg" alt="" decoding="async">
           <span class="news-card-date">2026.12</span>
-          <span class="news-card-title">台湾高山茶の取り扱いを始めました</span>
+          <span class="news-card-title">台湾高山茶の取り扱い</span>
         </a>
         <a class="news-card" href="/news/tasting.html" tabindex="-1">
           <img src="/images/news_tasting.jpg" alt="" decoding="async">
           <span class="news-card-date">2026.11.08</span>
-          <span class="news-card-title">台湾高山茶の試飲会を開催しました</span>
+          <span class="news-card-title">台湾高山茶の試飲会</span>
         </a>
         <a class="news-card" href="/news/sekki.html" tabindex="-1">
           <img src="/images/news_sekki.jpg" alt="" decoding="async">
           <span class="news-card-date">INSTAGRAM</span>
-          <span class="news-card-title">「二十四節気を巡る旅」配信中</span>
+          <span class="news-card-title">二十四節気を巡る旅</span>
         </a>
         <a class="news-card" href="/news/omoi.html" tabindex="-1">
           <img src="/images/news_omoi.jpg" alt="" decoding="async">
@@ -476,7 +476,7 @@ footer{background:var(--orange);padding:32px 48px 24px;}
         <a class="news-card" href="/news/ryuganniku.html" tabindex="-1">
           <img src="/images/news_ryuganniku.jpg" alt="" decoding="async">
           <span class="news-card-date">FOOD</span>
-          <span class="news-card-title">龍眼肉（竜眼肉）について</span>
+          <span class="news-card-title">龍眼肉について</span>
         </a>
       </div>
     </div>
