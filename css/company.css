@@ -1,0 +1,23 @@
+/* 会社概要（company.html）のスタイル。共通の色・リセットは base.css、メニュー・見出し・フッターは layout.css */
+body{line-height:1.9;}
+.co-head{background:var(--orange-pale);padding:148px 0 48px;}
+.co-head .sec-title{margin-bottom:16px;}
+.co-lead{font-size:15px;color:var(--text-mid);}
+.co-body{background:#fff;}
+.co-wrap{max-width:876px;}
+.co-h2{font-size:21px;font-weight:500;color:var(--brown);letter-spacing:0.08em;margin:0 0 20px;padding-left:12px;border-left:3px solid var(--orange);line-height:1.5;}
+.co-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);margin-bottom:56px;}
+.co-table th,.co-table td{padding:16px 20px;text-align:left;vertical-align:top;font-size:15px;border-bottom:1px solid var(--border);}
+.co-table tr:last-child th,.co-table tr:last-child td{border-bottom:none;}
+.co-table th{width:140px;background:var(--orange-pale);color:var(--brown);font-weight:600;letter-spacing:0.05em;white-space:nowrap;}
+.co-philosophy{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:28px 28px;font-size:15px;color:var(--text);}
+.co-philosophy p+p{margin-top:14px;}
+.co-back{text-align:center;margin-top:56px;}
+.co-btn{display:inline-block;font-size:14px;letter-spacing:0.1em;padding:13px 36px;color:var(--brown);background:#fff;border:1px solid var(--orange);border-radius:40px;text-decoration:none;transition:background 0.2s;}
+.co-btn:hover{background:var(--orange-pale);}
+@media(max-width:768px){
+  .co-head{padding:112px 0 36px;}
+  .co-table th,.co-table td{display:block;width:100%;padding:10px 16px;}
+  .co-table th{border-bottom:none;padding-bottom:4px;}
+  .co-philosophy{padding:22px 20px;}
+}

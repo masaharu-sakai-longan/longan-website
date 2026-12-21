@@ -1,0 +1,18 @@
+/*
+ * longan-yakuzen.jp 共通スタイル（全ページで最初に読み込む）
+ * 色・文字・リセットだけを置く。ページごとの見た目は top.css / news.css / company.css に書く。
+ * 2026-12-21 index.html・記事・会社概要の <style> から切り出し
+ */
+:root{
+  --orange:#e1a730;
+  --orange-light:#f5d080;
+  --orange-pale:#fdf5e0;
+  --brown:#60311b;
+  --brown-light:#8b5e3c;
+  --cream:#fafaf6;
+  --text:#333;
+  --text-mid:#666;
+  --border:#e8e0d0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Shippori Mincho',serif;color:var(--text);background:var(--cream);}
