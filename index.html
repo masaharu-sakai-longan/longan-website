@@ -324,6 +324,16 @@ footer{background:var(--orange);padding:32px 48px 24px;}
 .fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease;}
 .fade-in.visible{opacity:1;transform:translateY(0);}
 
+/* 薬膳とは */
+#yakuzen{background:var(--orange-pale);}
+.yz-lead{font-size:16px;line-height:2;color:var(--text);margin:20px 0 36px;max-width:820px;}
+.yz-lead strong{color:var(--brown);}
+.yz-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.yz-card{background:#fff;border-radius:10px;padding:28px 26px;box-shadow:0 3px 14px rgba(96,49,27,0.06);}
+.yz-num{font-family:'DM Mono',monospace;font-size:13px;color:var(--orange);letter-spacing:0.15em;}
+.yz-title{font-size:20px;color:var(--brown);font-weight:600;margin:6px 0 10px;letter-spacing:0.05em;}
+.yz-desc{font-size:14px;line-height:1.9;color:var(--text-mid);}
+@media(max-width:768px){.yz-cards{grid-template-columns:1fr;}.yz-lead{font-size:15px;}}
 /* ── レスポンシブ ── */
 @media(max-width:768px){
   .info-bar{padding:8px 16px;font-size:11px;}
@@ -377,6 +387,7 @@ footer{background:var(--orange);padding:32px 48px 24px;}
   <ul class="nav-links">
     <li><a href="#information">お知らせ</a></li>
     <li><a href="#about">サロン紹介</a></li>
+    <li><a href="#yakuzen">薬膳とは</a></li>
     <li><a href="#profile">プロフィール</a></li>
     <li><a href="#services">サービス</a></li>
     <li><a href="#shop">ショップ</a></li>
@@ -389,9 +400,10 @@ footer{background:var(--orange);padding:32px 48px 24px;}
 
 <!-- ヒーロー：画像を切らずに全体表示 -->
 <section id="hero">
-  <!-- ヒーローの切り替え画像：1 サロンの雰囲気 → 2 薬膳茶を注ぐ様子 → 3 Longanのロゴの絵（巡りの画像は布施先生の確認後） -->
+  <!-- ヒーローの切り替え画像：1 サロンの雰囲気 → 2 薬膳茶を注ぐ様子 → 3 色とりどりの素材 → 4 Longanのロゴの絵（巡りの画像は布施先生の確認後） -->
   <img class="hero-img hero-slide is-active" src="/images/hero_salon.jpg" alt="木のぬくもりのあるサロンの室内。テーブルに薬膳茶の素材と茶器が並ぶ">
   <img class="hero-img hero-slide hero-pos-bottom" src="/images/hero_pour.jpg" alt="ガラスのポットから薬膳茶を注ぐ様子">
+  <img class="hero-img hero-slide" src="/images/hero_materials.jpg" alt="クコの実・なつめ・龍眼肉・菊花・黒豆・黒ごま・くるみ・茶葉・みかんの皮・小豆を小皿に並べた様子">
   <img class="hero-img hero-slide"
        src="/images/home.jpg"
        alt="薬膳サロンLongan - 愛知県の薬膳・中医学サロン。山の霊峰を背景に「薬膳サロン Longan medicinal meal salon」のロゴ">
@@ -560,6 +572,34 @@ footer{background:var(--orange);padding:32px 48px 24px;}
         <div class="about-photo">
           <img src="/images/salon2.jpg" alt="サロン内観">
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 薬膳とは（ライト層向け） -->
+<section id="yakuzen">
+  <div class="container">
+    <div class="fade-in">
+      <p class="sec-label">What is Yakuzen</p>
+      <h2 class="sec-title">薬膳とは</h2>
+    </div>
+    <p class="yz-lead fade-in">「薬膳」と聞くと、めずらしい生薬や特別な料理を思い浮かべるかもしれません。<br>Longan では、<strong>だれの体質・どの季節に向けて、なぜその素材と組み合わせにしたのかを考えてつくった料理やお茶</strong>を「薬膳」と呼んでいます。</p>
+    <div class="yz-cards fade-in">
+      <div class="yz-card">
+        <p class="yz-num">01</p>
+        <p class="yz-title">身近な食材で</p>
+        <p class="yz-desc">スーパーで手に入る食材も、薬膳の大切な素材です。かぼちゃや黒豆、なつめやクコの実など、毎日の食卓にあるものから始められます。</p>
+      </div>
+      <div class="yz-card">
+        <p class="yz-num">02</p>
+        <p class="yz-title">体質と季節に合わせて</p>
+        <p class="yz-desc">同じ食材でも、体質や季節によって選び方が変わります。中医学の考え方をもとに、今のあなたに合う組み合わせを考えます。</p>
+      </div>
+      <div class="yz-card">
+        <p class="yz-num">03</p>
+        <p class="yz-title">毎日続けられる形で</p>
+        <p class="yz-desc">特別な日のごちそうではなく、毎日のお茶や食事に。無理なく続けられることを大切にしています。</p>
       </div>
     </div>
   </div>
